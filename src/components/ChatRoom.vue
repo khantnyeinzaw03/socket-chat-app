@@ -61,7 +61,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, nextTick, watch, onBeforeUnmount } from 'vue'
+import { ref, computed, nextTick, watch, onBeforeUnmount, useTemplateRef } from 'vue'
 import { useChatStore } from '@/stores/chat'
 
 const emit = defineEmits<{
@@ -70,7 +70,7 @@ const emit = defineEmits<{
 
 const chatStore = useChatStore()
 const messageText = ref('')
-const messagesContainer = ref<HTMLElement>()
+const messagesContainer = useTemplateRef('messagesContainer')
 const typingTimer = ref<ReturnType<typeof setTimeout>>()
 
 const typingText = computed(() => {
@@ -150,6 +150,7 @@ onBeforeUnmount(() => {
 .chat-container {
   display: flex;
   flex-direction: column;
+  width: 1080px;
   height: 100vh;
   background: #f8f9fa;
 }

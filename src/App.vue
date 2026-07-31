@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, onBeforeUnmount } from 'vue'
 import LoginForm from './components/LoginForm.vue'
 import ChatRoom from './components/ChatRoom.vue'
 import { useChatStore } from './stores/chat'

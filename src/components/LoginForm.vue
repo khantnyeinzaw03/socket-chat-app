@@ -5,42 +5,25 @@
       <form @submit.prevent="handleSubmit" class="login-form">
         <div class="form-group">
           <label for="username">Username:</label>
-          <input
-            id="username"
-            v-model="username"
-            type="text"
-            placeholder="Enter your username"
-            required
-            maxlength="20"
-          />
+          <input id="username" v-model="username" type="text" placeholder="Enter your username" required
+            maxlength="20" />
         </div>
-        
+
         <div class="form-group">
           <label for="room">Room:</label>
-          <input
-            id="room"
-            v-model="room"
-            type="text"
-            placeholder="Enter room name"
-            required
-            maxlength="20"
-          />
+          <input id="room" v-model="room" type="text" placeholder="Enter room name" required maxlength="20" />
         </div>
-        
+
         <button type="submit" :disabled="!canSubmit" class="join-btn">
           Join Chat
         </button>
       </form>
-      
+
       <div class="suggested-rooms">
         <p>Popular rooms:</p>
         <div class="room-buttons">
-          <button 
-            v-for="suggestedRoom in suggestedRooms" 
-            :key="suggestedRoom"
-            @click="room = suggestedRoom"
-            class="room-btn"
-          >
+          <button v-for="suggestedRoom in suggestedRooms" :key="suggestedRoom" @click="room = suggestedRoom"
+            class="room-btn">
             #{{ suggestedRoom }}
           </button>
         </div>
@@ -51,6 +34,11 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import api from '@/libs/axios/index.ts';
+
+const endpoints = {
+  user: 'users'
+}
 
 const emit = defineEmits<{
   join: [username: string, room: string]
@@ -65,9 +53,15 @@ const canSubmit = computed(() => {
   return username.value.trim().length > 0 && room.value.trim().length > 0
 })
 
-function handleSubmit() {
+async function handleSubmit() {
   if (canSubmit.value) {
-    emit('join', username.value.trim(), room.value.trim())
+    const result = await api.post(endpoints.user, {
+      username: username.value.trim(),
+      room: room.value.trim()
+    });
+    console.log(result);
+
+    if (result.status === 201) emit('join', username.value.trim(), room.value.trim())
   }
 }
 </script>
